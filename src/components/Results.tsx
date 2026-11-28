@@ -185,6 +185,7 @@ const Results = memo(function Results({
   );
 
   const frequencyLabel = FREQUENCY_TO_FREQUENCY_LABEL[paycheckFrequency];
+  const takeHomeText = formatMoney(takeHome?.amount);
 
   // noSsr: the static export would otherwise render the desktop branch and
   // then flip after hydration.
@@ -228,10 +229,19 @@ const Results = memo(function Results({
             variant="h3"
             component="p"
             color={theme.custom.green}
-            sx={{ fontWeight: 500, lineHeight: 1.1 }}
+            sx={{
+              fontWeight: 500,
+              lineHeight: 1.1,
+              // At 3rem, "$1,000,000.00" and up is wider than a 320px phone.
+              // Past what the smaller size fits, wrap rather than widen the page.
+              ...(takeHomeText.length > 12 && {
+                fontSize: { xs: "2.25rem", sm: "3rem" },
+              }),
+              overflowWrap: "anywhere",
+            }}
             data-testid="total-take-home-amount"
           >
-            {formatMoney(takeHome?.amount)}
+            {takeHomeText}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
             {formatMoney(

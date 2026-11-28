@@ -483,12 +483,19 @@ export default function TaxTables({
             setSelectedTaxData={setSelectedTaxData}
           />
         </Grid>
-        <Grid container spacing={2} columns={12} sx={{ mt: 3 }}>
-          {tables.map((table, index) => (
-            <Grid item xs={12} key={index}>
-              {RenderTable(table)}
-            </Grid>
-          ))}
+        {/*
+          A nested container has to sit in an item: the item's padding is what
+          cancels the container's negative margin. Directly in a container it
+          shifted every table 16px left, flush with the screen edge on phones.
+        */}
+        <Grid item xs={13} sx={{ mt: 3 }}>
+          <Grid container spacing={2} columns={12}>
+            {tables.map((table, index) => (
+              <Grid item xs={12} key={index}>
+                {RenderTable(table)}
+              </Grid>
+            ))}
+          </Grid>
         </Grid>
       </Grid>
     </>

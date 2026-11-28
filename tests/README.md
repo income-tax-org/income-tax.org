@@ -149,6 +149,19 @@ await expect(
 ).toHaveText("Fixed $35");
 ```
 
+### `layout.spec.ts`
+
+Loads one page per template in a 320px viewport (Mobile Chrome project only)
+and fails if:
+
+- ✅ The page scrolls sideways
+- ✅ Any text in `<main>` extends past its side padding (text inside a box
+  that scrolls on its own, like a wide tax table, is exempt)
+- ✅ The calculator's breakdown table, with every row expanded at a $2.5M
+  income, scrolls sideways
+
+Add a page here when you add a new template.
+
 ## Common Test Patterns
 
 ### Waiting for UI Updates

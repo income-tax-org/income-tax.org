@@ -176,11 +176,27 @@ export function TableBreakdown({
   ]);
 
   return (
-    <TableContainer component={Paper} sx={{ border: 1 }}>
-      <Table>
+    <TableContainer
+      component={Paper}
+      sx={{ border: 1 }}
+      data-testid="breakdown-table"
+    >
+      {/*
+        MUI's 16px cell gutters cost a 320px phone the Amount column, which
+        scrolled out of view. The expand-button column opts out with
+        padding="none" and keeps its 1px.
+      */}
+      <Table
+        sx={{
+          "& .MuiTableCell-root:not(.MuiTableCell-paddingNone)": {
+            px: { xs: 0.75, sm: 2 },
+          },
+        }}
+      >
         <TableHead>
           <TableRow>
             <TableCell
+              padding="none"
               sx={{
                 width: "8px",
                 padding: "1px",
@@ -224,6 +240,7 @@ function CollapsibleRow(props: { row: SummaryRow }) {
     <>
       <TableRow sx={{ "& > *": { borderBottom: "unset" } }}>
         <TableCell
+          padding="none"
           sx={{
             width: "8px",
             padding: "1px",

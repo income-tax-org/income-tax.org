@@ -141,8 +141,12 @@ export default function Developers() {
             Three GET endpoints return JSON, described below. Lists are
             comma-separated: <code>exempt_taxes</code> takes{" "}
             <code>scope:tax</code> pairs such as{" "}
-            <code>federal:social_security,city:city_income</code>, and{" "}
-            <code>tax_types</code> takes plain keys.
+            <code>
+              federal:social_security,
+              <wbr />
+              city:city_income
+            </code>
+            , and <code>tax_types</code> takes plain keys.
           </Typography>
           <Typography variant="body1">
             An OpenAPI 3.1 description of all three is at{" "}
@@ -165,13 +169,26 @@ export default function Developers() {
             <Box component="dl" sx={{ m: 0 }}>
               {paramsOf(tool.schema).map((param) => (
                 <Box key={param.name} sx={{ mb: 2 }}>
-                  <Typography component="dt" variant="body1">
+                  {/*
+                    Flex, not inline: nothing between the name and its details
+                    is a break opportunity, so on a phone "optional" hung past
+                    the edge after a long name like retirement_contribution.
+                  */}
+                  <Typography
+                    component="dt"
+                    variant="body1"
+                    sx={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "baseline",
+                      columnGap: 1,
+                    }}
+                  >
                     <code>{param.name}</code>
                     <Typography
                       component="span"
                       variant="body2"
                       color="text.secondary"
-                      sx={{ ml: 1 }}
                     >
                       {param.required ? "required" : "optional"}
                       {param.type && ` · ${param.type}`}

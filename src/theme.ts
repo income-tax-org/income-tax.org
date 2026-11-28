@@ -39,6 +39,9 @@ export function getTheme(mode: "light" | "dark") {
     },
     typography: {
       fontFamily: roboto.style.fontFamily,
+      // The h1 of the text pages. At 3.75rem a single word like "Disclaimer"
+      // is wider than a 320px phone.
+      h2: { "@media (max-width:599.95px)": { fontSize: "3rem" } },
     },
     custom: {
       // Pure #F00/#0F0 on a near-black surface vibrate and read as an error
